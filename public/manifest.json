@@ -1,0 +1,117 @@
+{
+  "name": "RAPP - Видеозвонки и Чаты",
+  "short_name": "RAPP",
+  "description": "RAPP - современный мессенджер с видеозвонками и офлайн поддержкой",
+  "theme_color": "#7c3aed",
+  "background_color": "#ffffff",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "scope": "/",
+  "lang": "ru",
+  "categories": ["social", "communication", "lifestyle"],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "Новый чат",
+      "short_name": "Чат",
+      "description": "Начать новый чат",
+      "url": "/chat/new",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Видеозвонок",
+      "short_name": "Звонок",
+      "description": "Начать видеозвонок",
+      "url": "/call/create",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "src": "/icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-384.png",
+      "sizes": "384x384",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable any"
+    }
+  ],
+  "protocol_handlers": [
+    {
+      "protocol": "rapp",
+      "url": "/chat?user=%s"
+    }
+  ],
+  "related_applications": [],
+  "capture_links": "existing-client-navigate",
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "screenshots": [
+    {
+      "src": "/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Видеозвонки RAPP на широком экране"
+    },
+    {
+      "src": "/screenshot-narrow.png",
+      "sizes": "360x800",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Мобильное приложение RAPP"
+    }
+  ]
+}

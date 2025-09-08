@@ -1,0 +1,78 @@
+/* Fix для бургер меню - принудительный z-index */
+.burger-menu-container {
+  position: relative !important;
+  z-index: 50 !important;
+}
+
+.burger-sidebar-overlay {
+  z-index: 9999 !important;
+  position: fixed !important;
+}
+
+/* Адаптивные стили для мобильного сайдбара */
+@media (max-width: 640px) {
+  .burger-sidebar {
+    width: 85vw !important;
+    max-width: 320px !important;
+  }
+  
+  .burger-sidebar-content {
+    padding: 0.5rem !important;
+  }
+  
+  .burger-menu-item {
+    margin: 0.25rem !important;
+    padding: 0.75rem !important;
+  }
+}
+
+/* Плавная анимация для сайдбара справа */
+.burger-sidebar-enter {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.burger-sidebar-enter-active {
+  transform: translateX(0);
+  opacity: 1;
+  transition: all 300ms ease-out;
+}
+
+.burger-sidebar-exit {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.burger-sidebar-exit-active {
+  transform: translateX(100%);
+  opacity: 0;
+  transition: all 200ms ease-in;
+}
+
+/* Убираем stacking context с Stream Chat элементов */
+.str-chat,
+.str-chat__container,
+.str-chat__main-panel,
+.str-chat__thread,
+.str-chat__channel,
+.str-chat__channel-inner {
+  z-index: auto !important;
+  position: static !important;
+  isolation: auto !important;
+  transform: none !important;
+}
+
+/* Убираем выделение текста на свайпах */
+.burger-sidebar * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Улучшение производительности анимации */
+.burger-sidebar {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}

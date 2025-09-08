@@ -1,0 +1,531 @@
+@import "tailwindcss";
+@import "../styles/stream-chat.css";
+@import "../styles/stream-chat-force.css";
+@import "../styles/burger-menu-fix.css";
+
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Pixel Rabbit Colors */
+  --color-rabbit-primary: var(--rabbit-primary);
+  --color-rabbit-secondary: var(--rabbit-secondary);
+  --color-rabbit-accent: var(--rabbit-accent);
+  --color-rabbit-neutral: var(--rabbit-neutral);
+  --color-rabbit-success: var(--rabbit-success);
+  --color-rabbit-warning: var(--rabbit-warning);
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+@layer base {
+  /* Modern Pixel Rabbit Light Theme */
+  :root {
+    /* Base colors - soft and pleasant */
+    --background: 240 7% 97%;
+    --foreground: 240 10% 12%;
+    --muted: 240 5% 94%;
+    --muted-foreground: 240 6% 46%;
+
+    /* Card and surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 12%;
+
+    /* Pixel Rabbit brand colors - modern purple palette */
+    --primary: 271 81% 56%; /* Vibrant purple */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 6% 90%;
+    --secondary-foreground: 240 10% 20%;
+    --accent: 271 91% 92%;
+    --accent-foreground: 271 81% 20%;
+
+    /* Interactive states */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 6% 85%;
+    --input: 240 6% 88%;
+    --ring: 271 81% 56%;
+    --radius: 6px;
+
+    /* Pixel Rabbit themed colors */
+    --rabbit-primary: 271 81% 56%; /* Main purple */
+    --rabbit-secondary: 282 85% 70%; /* Light purple */
+    --rabbit-accent: 260 100% 88%; /* Very light purple */
+    --rabbit-neutral: 240 6% 85%; /* Neutral gray */
+    --rabbit-success: 142 76% 36%; /* Green */
+    --rabbit-warning: 38 92% 50%; /* Orange */
+
+    --chart-1: 271 81% 56%;
+    --chart-2: 142 76% 36%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 199 89% 48%;
+    --chart-5: 336 84% 57%;
+  }
+
+  /* Modern Pixel Rabbit Dark Theme */
+  .dark {
+    /* Base colors - deep and comfortable */
+    --background: 240 10% 4%;
+    --foreground: 240 5% 92%;
+    --muted: 240 8% 8%;
+    --muted-foreground: 240 5% 64%;
+
+    /* Card and surfaces */
+    --card: 240 8% 6%;
+    --card-foreground: 240 5% 92%;
+    --popover: 240 8% 6%;
+    --popover-foreground: 240 5% 92%;
+
+    /* Pixel Rabbit brand colors - bright in dark */
+    --primary: 271 91% 65%;
+    --primary-foreground: 240 10% 4%;
+    --secondary: 240 8% 12%;
+    --secondary-foreground: 240 5% 85%;
+    --accent: 271 91% 15%;
+    --accent-foreground: 271 91% 85%;
+
+    /* Interactive states */
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 240 5% 92%;
+    --border: 240 8% 15%;
+    --input: 240 8% 12%;
+    --ring: 271 91% 65%;
+
+    /* Pixel Rabbit themed colors for dark */
+    --rabbit-primary: 271 91% 65%; /* Bright purple */
+    --rabbit-secondary: 282 95% 75%; /* Very light purple */
+    --rabbit-accent: 260 100% 20%; /* Dark purple accent */
+    --rabbit-neutral: 240 8% 15%; /* Dark neutral */
+    --rabbit-success: 142 76% 50%; /* Bright green */
+    --rabbit-warning: 38 92% 65%; /* Bright orange */
+
+    --chart-1: 271 91% 65%;
+    --chart-2: 142 76% 50%;
+    --chart-3: 38 92% 65%;
+    --chart-4: 199 89% 60%;
+    --chart-5: 336 84% 65%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.str-chat {
+  --str-chat__font-family: inherit;
+  --str-chat__primary-color: theme(colors.primary.DEFAULT);
+  --str-chat__on-primary-color: theme(colors.primary.foreground);
+  --str-chat__active-primary-color: theme(colors.primary.foreground);
+  --str-chat__primary-color-low-emphasis: color-mix(
+    in hsl,
+    hsl(var(--primary)) 10%,
+    transparent
+  );
+  --str-chat__background-color: theme(colors.card.DEFAULT);
+  --str-chat__secondary-background-color: theme(colors.card.DEFAULT);
+  --str-chat__message-textarea-background-color: theme(colors.background);
+  --str-chat__channel-preview-active-background-color: theme(
+    colors.accent.DEFAULT
+  );
+  --str-chat__channel-preview-hover-background-color: var(
+    --str-chat__channel-preview-active-background-color
+  );
+  --str-chat__secondary-surface-color: theme(colors.muted.DEFAULT);
+  --str-chat__own-message-bubble-color: theme(colors.primary.foreground);
+  --str-chat__primary-surface-color: theme(colors.primary.DEFAULT);
+  --str-chat__primary-surface-color-low-emphasis: var(
+    --str-chat__primary-color-low-emphasis
+  );
+  --str-chat__disabled-color: theme(colors.muted.DEFAULT);
+  --str-chat__cta-button-border-radius: var(--radius);
+}
+
+.str-chat-channel-list {
+  border-right: none;
+}
+
+.str-chat__channel-list-react .str-chat__channel-list-messenger-react {
+  padding-bottom: 0;
+  background: hsl(var(--background));
+}
+
+.str-chat__channel-search-bar-button--exit-search {
+  display: none;
+}
+
+/* Additional Pixel Effects */
+.pixel-border-effect {
+  position: relative;
+}
+
+.pixel-border-effect::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    hsl(var(--accent)),
+    transparent
+  );
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: subtract;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.pixel-border-effect:hover::before {
+  opacity: 1;
+}
+
+/* Scrollbar Styling */
+.scroll-pixel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll-pixel::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+.scroll-pixel::-webkit-scrollbar-thumb {
+  background: hsl(var(--rabbit-primary));
+  border-radius: 3px;
+}
+
+.scroll-pixel::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--rabbit-secondary));
+}
+
+/* Rabbit Animation */
+@keyframes rabbit-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.rabbit-hop {
+  animation: rabbit-hop 2s ease-in-out infinite;
+}
+
+/* Pixel Art Font */
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+.pixel-font {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+/* Message Status Icons */
+.message-status-sending {
+  @apply text-muted-foreground animate-pulse;
+}
+
+.message-status-sent {
+  @apply text-muted-foreground;
+}
+
+.message-status-delivered {
+  @apply text-blue-500;
+}
+
+.message-status-read {
+  @apply text-rabbit-success;
+}
+
+.message-status-failed {
+  @apply text-destructive;
+}
+
+/* Chat Item Hover */
+.chat-item {
+  @apply cursor-pointer hover:bg-secondary/50 transition-colors;
+}
+
+.chat-item.selected {
+  @apply bg-secondary border-l-4 border-l-rabbit-primary;
+}
+
+/* Unread Badge */
+.unread-badge {
+  @apply bg-rabbit-primary text-primary-foreground text-xs px-2 py-1 rounded-full min-w-[20px] text-center font-bold;
+}
+
+.unread-badge.count-99-plus {
+  @apply text-[10px];
+}
+
+/* Shake animation for error messages */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-4px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Mobile touch optimizations */
+@layer components {
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+
+  .touch-pan-x {
+    touch-action: pan-x;
+  }
+
+  .touch-pan-y {
+    touch-action: pan-y;
+  }
+
+  /* Better mobile scrolling */
+  .scroll-smooth-mobile {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+
+  /* Touch-friendly tap targets */
+  .tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Safe area support for mobile */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Mobile-friendly focus styles */
+  @media (hover: none) and (pointer: coarse) {
+    .hover\:scale-110:hover {
+      transform: none;
+    }
+
+    .hover\:scale-105:hover {
+      transform: none;
+    }
+
+    .active\:scale-95:active {
+      transform: scale(0.95);
+      transition: transform 0.1s ease;
+    }
+
+    /* Touch feedback for buttons */
+    .touch-button:active {
+      background-color: rgba(0, 0, 0, 0.1);
+      transform: scale(0.98);
+    }
+  }
+
+  /* Prevent text selection on UI elements */
+  .ui-element {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Mobile swipe indicators */
+  .swipe-hint {
+    position: relative;
+  }
+
+  .swipe-hint::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    width: 20px;
+    height: 2px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      currentColor,
+      transparent
+    );
+    transform: translateY(-50%);
+    opacity: 0.3;
+  }
+
+  /* Pull to refresh indicator */
+  .pull-refresh {
+    transition: transform 0.2s ease;
+  }
+
+  .pull-refresh.pulling {
+    transform: translateY(40px);
+  }
+
+  /* Hide scrollbars */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Enhanced visual effects for settings */
+  .settings-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .settings-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      45deg,
+      transparent,
+      rgba(168, 85, 247, 0.1),
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .settings-card:hover::before {
+    opacity: 1;
+  }
+
+  /* Floating animation */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Glow pulse animation */
+  @keyframes glow-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(168, 85, 247, 0.6);
+    }
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+
+  /* Shimmer effect */
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .shimmer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transform: translateX(-100%);
+    animation: shimmer 2s infinite;
+  }
+}
